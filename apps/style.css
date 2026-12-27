@@ -1790,3 +1790,27 @@ dialog .note {
     }
   }
 }
+
+/* The full-width OneLink demo divides two trios. Balance the odd rows on tablets. */
+@media (min-width: 621px) and (max-width: 960px) {
+  #cards :is(.is-silk, .is-markdown) {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 961px) {
+  #cards:has(.is-markdown[hidden]) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  #cards:has(.is-markdown[hidden]) .product {
+    grid-column: span 2;
+  }
+  #cards:has(.is-markdown[hidden]) :is(.is-lanbox, .is-meow) {
+    grid-column: span 3;
+  }
+}
+#cards:has(.is-remote[hidden]) {
+  grid-template-columns: minmax(0, 1fr);
+}
+#cards:has(.is-remote[hidden]) .is-markdown {
+  max-width: 580px;
+}
