@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>erjin-zhi · 独立开发者</title>
+  <meta name="description" content="你好，我是 erjin-zhi。我给自己做 Mac 应用和 Chrome 扩展，记录多台电脑和 AI 一起工作的日常。">
+  <meta name="theme-color" content="#fafbff">
+  <link rel="canonical" href="https://erjin-zhi.github.io/">
+  <meta property="og:title" content="erjin-zhi · 独立开发者">
+  <meta property="og:description" content="一个人，几台 Mac，一群 AI 搭档。看看我做的工具和开发手记。">
+  <meta property="og:image" content="https://erjin-zhi.github.io/assets/studio.webp">
+  <meta property="og:url" content="https://erjin-zhi.github.io/">
+  <link rel="icon" href="apps/assets/bit.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="apps/style.css">
+  <link rel="stylesheet" href="home.css">
+  <script>try { if(localStorage.getItem('desk-color')==='dark') document.documentElement.dataset.theme='dark' } catch {}</script>
+  <script src="common.js" defer></script>
+  <script src="home.js" defer></script>
+</head>
+<body id="home">
+<header>
+  <div class="shell header-row">
+    <a class="identity" href="#home" aria-label="erjin-zhi 首页"><img src="apps/assets/bit.svg" width="38" height="35" alt="">erjin-zhi</a>
+    <nav id="nav" aria-label="主导航">
+      <a href="#home" aria-current="page">首页</a>
+      <a href="./apps/">作品集</a>
+      <a href="#notes">开发手记</a>
+      <a href="#about">关于我</a>
+    </nav>
+    <div class="actions">
+      <button type="button" class="theme icon-btn" aria-label="切换到深色模式"><span data-i="moon"></span></button>
+      <a href="https://github.com/erjin-zhi" target="_blank" rel="noopener noreferrer" class="github"><span data-i="github"></span>GitHub<span data-i="out"></span></a>
+      <button type="button" class="menu icon-btn" aria-expanded="false" aria-controls="nav" aria-label="导航菜单"><span data-i="menu"></span></button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="name">
+    <div class="decor" aria-hidden="true">
+      <div class="grid"></div>
+      <div class="clouds"></div>
+    </div>
+    <div class="shell hero-inner">
+      <div class="intro">
+        <div class="greeting"><span class="led"></span>独立开发者</div>
+        <h1 id="name">你好，我是<br><em>erjin-zhi</em><span class="shine" aria-hidden="true"></span></h1>
+        <p>我给自己做 Mac 应用和 Chrome 扩展。<br>几台电脑上的 AI 各自忙，需要我时再叫我。</p>
+        <div class="buttons">
+          <a class="btn primary" href="./apps/">打开工具箱<span data-i="right"></span></a>
+          <a class="btn secondary" href="#notes">读开发手记<span data-i="down"></span></a>
+        </div>
+      </div>
+      <a class="island" href="./apps/" aria-label="走进像素小屋，打开我的工具箱">
+        <img src="assets/studio.webp" alt="飘在空中的像素工作室，蓝屋顶下亮着灯，门口有小机器人和一只睡着的橘猫" width="1536" height="1024" fetchpriority="high">
+        <span class="invitation">进来看看<span data-i="right"></span></span>
+      </a>
+    </div>
+  </section>
+  <section class="shell picks" aria-labelledby="work-title">
+    <div class="section-top">
+      <h2 id="work-title"><span id="case" aria-hidden="true"></span>精选作品</h2>
+      <a class="more" href="./apps/#works">全部 7 款工具<span data-i="right"></span></a>
+    </div>
+    <div class="highlights">
+      <a href="./apps/#sendword" class="product is-sendword" style="--tone:#d5e6ff">
+        <div class="pick-title">
+          <span class="app-icon"><img src="apps/assets/sendword.webp" width="56" height="56" alt=""></span>
+          <h3>捎信<small>SendWord</small></h3>
+          <span class="arrow" data-i="out"></span>
+        </div>
+        <p>AI 想请你确认？手机上就能收到提醒。</p>
+      </a>
+      <a href="./apps/#lanbox" class="product is-lanbox" style="--tone:#ffebcc">
+        <div class="pick-title">
+          <span class="app-icon"><img src="apps/assets/lanbox.svg" width="56" height="56" alt=""></span>
+          <h3>投篮<small>LanBox</small></h3>
+          <span class="arrow" data-i="out"></span>
+        </div>
+        <p>文件拖进窗口，同一网络下扫码就能收。</p>
+      </a>
+      <a href="./apps/#onelink" class="product is-onelink" style="--tone:#e2dcff">
+        <div class="pick-title">
+          <span class="app-icon"><img src="apps/assets/onelink.webp" width="56" height="56" alt=""></span>
+          <h3>唤邻 <span class="dev">开发中</span><small>OneLink</small></h3>
+          <span class="arrow" data-i="out"></span>
+        </div>
+        <p>鼠标在屏幕边缘停一停，点亮旁边的 Mac。</p>
+      </a>
+    </div>
+  </section>
+  <section class="shell journal" id="notes" aria-labelledby="notes-title">
+    <div class="section-top">
+      <h2 id="notes-title">
+        <svg class="pixel notebook" viewBox="0 0 22 21" aria-hidden="true">
+          <path fill="#202654" d="M4 1h15v1h1v17h-1v1H4v-1H3v-3H1v-2h2v-3H1V9h2V6H1V4h2V2h1z"/>
+          <path fill="#ffaf59" d="M5 2h13v15H5z"/><path fill="#ffdc76" d="M7 2h11v12H7z"/>
+          <path fill="#ef7651" d="M17 2h2v15h-2zM5 15h12v2H5z"/>
+          <path fill="white" d="M5 17h14v2H5zM9 5h6v4H9z"/>
+          <path fill="#313c69" d="M2 4h5v2H2zM2 9h5v2H2zM2 14h5v2H2zM10 7h4v1h-4z"/>
+        </svg>开发手记
+      </h2>
+    </div>
+    <div class="pages">
+      <details open name="notes">
+        <summary><span class="number">01</span><span>哪些 Markdown 值得我打开？</span><span class="fold" aria-hidden="true"></span></summary>
+        <div class="note-copy">
+          <p>项目里有不少 Markdown，记录了任务进度、约定和下一步。这些文件大多是 AI 写给 AI 看的。我很少逐篇去读。</p>
+          <p>偶尔有一份汇总需要我过目，我想先看看表格里的数字对不对，结论和数据能不能对上。核对好了，选个版式，导出一份 PDF 或长图就够了。</p>
+          <a class="more" href="./apps/#silk">看看丝阅的报告示例<span data-i="right"></span></a>
+        </div>
+      </details>
+      <details name="notes">
+        <summary><span class="number">02</span><span>谁在等我点确认？</span><span class="fold" aria-hidden="true"></span></summary>
+        <div class="note-copy">
+          <p>几台 Mac 上同时跑着不同的 AI 任务。离开电脑时，我最想知道的是哪一台还在忙，哪一台已经停下来等我做决定。</p>
+          <p>捎信能把 Codex 和 Claude Code 的回复、待确认提醒转到手机上。需要我介入时，看一眼消息就知道该回到哪个任务。</p>
+          <a class="more" href="./apps/#sendword">看看捎信<span data-i="right"></span></a>
+        </div>
+      </details>
+      <details name="notes">
+        <summary><span class="number">03</span><span>传文件的工具，为什么叫「投篮」？</span><span class="fold" aria-hidden="true"></span></summary>
+        <div class="note-copy">
+          <p>LAN 是局域网。文件拖进 Mac 上的小窗口，像把球投进篮筐，连着同一网络的手机扫码就能接住。反过来，手机也能把文件传回 Mac。</p>
+          <p>把这个动作和 LAN 连起来念，中文名就有了。叫「投篮」，听着还带一点「偷懒」的意思。</p>
+          <a class="more" href="./apps/#lanbox">看看投篮<span data-i="right"></span></a>
+        </div>
+      </details>
+    </div>
+  </section>
+  <section id="about" class="shell about" aria-labelledby="about-title">
+    <div>
+      <h2 id="about-title"><img src="apps/assets/bit.svg" alt="" width="33" height="30">关于我</h2>
+      <p>我是 erjin-zhi，喜欢从手边的小麻烦开始做软件。有时是远程连不上那台睡着的 Mac，有时只是想把一个文件传到手机上。</p>
+      <p>最近在做「唤邻」。我想让鼠标往屏幕边上轻轻一靠，旁边那台 Mac 就亮起来。</p>
+      <div class="about-links">
+        <a href="./apps/#onelink">试试唤邻的演示<span data-i="right"></span></a>
+        <a href="https://github.com/erjin-zhi" target="_blank" rel="noopener noreferrer"><span data-i="github"></span>GitHub<span data-i="out"></span></a>
+      </div>
+    </div>
+    <div class="story" aria-hidden="true"></div>
+  </section>
+</main>
+<footer class="shell"><span>© 2026 erjin-zhi</span><a href="#home">回到顶部 <span data-i="up"></span></a></footer>
+</body>
+</html>
