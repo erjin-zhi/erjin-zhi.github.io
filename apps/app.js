@@ -88,17 +88,18 @@ const products = [
     spot: [5, 66, 22, 22, '懒喵'],
   },
   {
-    id: 'lanbox',
-    name: 'LanBox',
+    id: 'tolan',
+    icon: 'tolan.svg',
+    name: 'ToLAN',
     cn: '投篮',
     repo: 'lan-box',
     color: '#ffebcc',
     spec: 'macOS 26+ · Apple 芯片和 Intel',
     intro: '把文件投进局域网，手机扫码就能接住。',
     use: '在局域网里用手机和 Mac 互传文件',
-    keywords: 'LBX 投LAN 投篮LAN 局域网投送 局域网传输 同网互传 传照片 共享文件 文件传输 手机传文件 扫码传文件 局域网传文件 隔空投送 langbox',
+    keywords: 'LanBox LBX 投LAN 投篮LAN 局域网投送 局域网传输 同网互传 传照片 共享文件 文件传输 手机传文件 扫码传文件 局域网传文件 隔空投送 langbox',
     text: '把文件拖进 Mac 上的「投篮」，同一局域网（LAN）里的手机或平板扫码就能下载。想把照片传回 Mac？在网页里点「上传」就行。另一台电脑也能用浏览器收发，文件不经云端。',
-    caption: '投篮 LanBox 的 Mac 共享窗口，左侧显示连接二维码和两台演示设备，右侧是共享文件列表',
+    caption: '投篮 ToLAN 的 Mac 共享窗口，左侧显示连接二维码和两台演示设备，右侧是共享文件列表',
     spot: [13, 5, 15, 20, '投篮'],
   },
   {
@@ -120,7 +121,7 @@ const products = [
 ];
 const appIcon = (p) =>
   '<span class="app-icon"><img src="assets/' +
-  (p.icon || p.id + (p.chrome || p.id === 'lanbox' ? '.svg' : '.webp')) +
+  (p.icon || p.id + (p.chrome ? '.svg' : '.webp')) +
   '" alt=""></span>';
 const heading = (p) =>
   '<span class="card-heading">' +
@@ -263,7 +264,11 @@ const details = $('#details'),
   search = $('#search');
 const external = (url, cls, html) =>
   '<a class="btn ' + cls + '" href="' + url + '" target="_blank" rel="noopener noreferrer">' + html + '</a>';
-const linkedProduct = () => products.find((p) => location.hash === '#' + p.id);
+const linkedProduct = () => {
+  // Keep links from the original LanBox release working.
+  const hash = location.hash === '#lanbox' ? '#tolan' : location.hash;
+  return products.find((p) => hash === '#' + p.id);
+};
 let previousSection = '';
 function openProduct(id) {
   const p = products.find((item) => item.id === id);

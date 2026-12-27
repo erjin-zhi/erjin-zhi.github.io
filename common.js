@@ -99,7 +99,7 @@ const stamps = {
     '#dbcbff',
     '<path fill="currentColor" d="M12 1h11v2h2v2h2v2h2v14h-1v1H12v-1h-1V2h1z"/><path fill="white" d="M12 2h10v6h6v13H12z"/><path fill="var(--tint)" d="M23 3h1v2h2v2h-3zm-9 1h6v1h-6zm0 3h5v1h-5zm0 11h12v1H14z"/><path fill="currentColor" d="M14 10h2v1h1v1h1v-1h1v-1h2v6h-2v-3h-1v1h-1v-1h-1v3h-2zm9 0h2v3h2v1h-1v1h-1v1h-2v-1h-1v-1h-1v-1h2z"/>',
   ],
-  lanbox: [
+  tolan: [
     '#f28b32',
     '#579ff4',
     '<path fill="var(--tint)" d="M15 1h7v2h2v2h2v7H14V2h1zM8 6h2V4h3v1h-2v2H8zm2 3h2V7h1v2h-1v1h-2zM11 13h2v3h2v4h3v-2h1v-1h-2v-2h-2v-2h2v1h1v1h3v-1h1v-1h2v2h-2v2h-2v1h1v2h3v-4h2v-3h2v4h-2v4h-1v1H14v-1h-1v-4h-2zm8 6h-1v1h3v-1h-1v-1h-1z"/><path fill="white" d="M21 1h1v2h2v2h2v1h-5zm-5 6h7v1h-7zm2 2h3v1h-3z"/><path fill="currentColor" d="M9 11h21v2h-2v1H11v-1H9z"/>',

@@ -658,7 +658,7 @@ h2 {
 .is-onelink .app-icon img {
   transform: scale(1.22);
 }
-.is-lanbox .app-icon img {
+.is-tolan .app-icon img {
   border-radius: 23%;
 }
 .is-markdown .app-icon img {
@@ -1877,7 +1877,7 @@ dialog .note {
     grid-column: span 2;
   }
   #cards .feature,
-  #cards:has(.is-markdown[hidden]) :is(.is-lanbox, .is-meow) {
+  #cards:has(.is-markdown[hidden]) :is(.is-tolan, .is-meow) {
     grid-column: span 3;
   }
 }

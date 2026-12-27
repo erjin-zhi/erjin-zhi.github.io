@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="846" height="88" viewBox="0 0 846 88" role="img" aria-labelledby="title">
-  <title id="title">投篮 LanBox · 在局域网里用手机和 Mac 互传文件</title>
+  <title id="title">投篮 ToLAN · 在局域网里用手机和 Mac 互传文件</title>
   <style>
     text {font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
     svg {--tint:#fff1db;--edge:#f4d5ac;--end:#fffdf9;--accent:#aa5011;--ink:#171e40;--sub:#3e5072;--pixel:#293864}
@@ -15,7 +15,7 @@
   <rect x=".6" y=".6" width="844.8" height="86.8" rx="14" fill="url(#tint)" stroke="var(--edge)" stroke-width="1.2"/>
   <path d="M1 13L13 1M2 1h11v11" transform="translate(812 20)" stroke="var(--accent)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
   <text x="80" y="42" font-size="19" font-weight="750" fill="var(--ink)">投篮</text>
-  <text x="80" y="63" font-size="14.5" font-weight="550" fill="var(--accent)">LanBox</text>
+  <text x="80" y="63" font-size="14.5" font-weight="550" fill="var(--accent)">ToLAN</text>
   <path d="M175 24v40" stroke="var(--edge)" stroke-width="1.4"/>
   <text x="206" y="40" font-size="18" font-weight="650" fill="var(--ink)">把文件投进局域网（LAN）</text>
   <text x="206" y="63" font-size="14.5" fill="var(--sub)">在 Mac 上拖入文件，手机扫码就能收发。</text>
