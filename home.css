@@ -1,31 +1,19 @@
-.hero {
-  background: linear-gradient(113deg, #fafaff 0%, #f3f5ff 40%, #e7f1ff 70%, #f3edff 100%);
-}
-[data-theme='dark'] .hero {
-  background: var(--sky);
-}
-.hero-inner {
-  grid-template-columns: 0.89fr 1.11fr;
-  gap: 0;
-  padding-block: clamp(48px, 4.2vw, 72px);
-}
 .greeting {
-  font: 600 15px/1.5 var(--fs);
+  font-family: var(--fs);
+  font-size: 15px;
   color: var(--muted);
   letter-spacing: 1px;
 }
 h1 {
-  font-size: clamp(50px, 4.25vw, 67px);
-  margin-block: 14px 22px;
   letter-spacing: -0.048em;
-  line-height: 1.24;
+  text-indent: 0;
 }
 h1 em {
   font-family: var(--mono);
-  font-size: 1.34em;
+  font-size: 1.25em;
   font-weight: 900;
   letter-spacing: -0.09em;
-  line-height: 1.1;
+  line-height: 0;
 }
 .shine {
   width: 0.75em;
@@ -274,11 +262,8 @@ details[open] .fold::after {
   }
 }
 @media (min-width: 761px) and (max-width: 960px) {
-  h1 {
-    font-size: 4.9vw;
-  }
-  .intro p {
-    font-size: 14px;
+  .picks {
+    padding-top: 38px;
   }
   .product {
     padding: 17px;
@@ -293,46 +278,21 @@ details[open] .fold::after {
   .pick-title small {
     font-size: 13px;
   }
-  .hero-inner {
-    padding-block: 46px;
-  }
-  .intro .btn {
-    padding-inline: 14px;
-  }
 }
 @media (max-width: 760px) {
-  .hero-inner {
-    padding: 36px 0 32px;
-    gap: 28px;
-  }
-  .island {
-    width: min(98%, 410px);
-  }
   .greeting {
     font-size: 13px;
   }
-  h1 {
-    font-size: clamp(35px, 9.85vw, 51px);
-    margin: 10px 0 15px;
-    text-indent: 0;
-  }
   h1 em {
     margin-left: 0.4em;
-  }
-  .intro p {
-    font-size: clamp(13px, 3.7vw, 16px);
-  }
-  .buttons {
-    margin-top: 20px;
-  }
-  .intro .btn {
-    font-size: 14px;
-    height: 43px;
-    padding: 0 15px;
+    font-size: 1.46em;
   }
   .section-top {
     margin-bottom: 15px;
     gap: 10px;
+  }
+  .picks h2 {
+    min-height: 40px;
   }
   .section-top .more {
     font-size: 13px;
@@ -386,16 +346,6 @@ details[open] .fold::after {
   }
 }
 @media (max-width: 375px) {
-  .intro .btn {
-    font-size: 13px;
-    padding-inline: 11px;
-  }
-  .island {
-    width: 98%;
-  }
-  .intro p {
-    font-size: 13px;
-  }
   .product p {
     font-size: 13.5px;
   }

@@ -1,5 +1,15 @@
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
+// Local previews lack the directory index resolution provided by GitHub Pages.
+if (location.protocol === 'file:') {
+  for (const link of $$('a[href]')) {
+    const url = new URL(link.href);
+    if (url.protocol === 'file:' && url.pathname.endsWith('/')) {
+      url.pathname += 'index.html';
+      link.href = url.href;
+    }
+  }
+}
 const paths = {
   moon: '<path d="M20.6 14a8.9 8.9 0 0 1-10.7-11A9.1 9.1 0 1 0 20.6 14Z"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>',
