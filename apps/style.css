@@ -654,6 +654,7 @@ h2 {
 }
 .is-remote .app-icon img,
 .is-sendword .app-icon img,
+.is-commitbar .app-icon img,
 .is-onelink .app-icon img {
   transform: scale(1.22);
 }
@@ -711,7 +712,8 @@ h2 {
   border: 1px solid #8696bc25;
   transition: transform 0.2s;
 }
-.product:hover .arrow {
+.product:hover .arrow,
+.feature-link:is(:hover, :focus-visible) .arrow {
   transform: translate(2px, -2px);
 }
 .stamp {
@@ -730,16 +732,19 @@ h2 {
   transform: translate(3px, -5px) rotate(2deg);
 }
 .feature {
-  grid-column: 1/-1;
   display: grid;
-  align-items: center;
-  grid-template-columns: 1fr 1fr;
-  gap: 28px;
-  padding: 36px;
-  overflow: hidden;
+  grid-template-rows: auto 1fr;
+  gap: 24px;
+  padding: 28px;
+  min-width: 0;
 }
-.feature-copy {
-  max-width: 460px;
+.feature-link {
+  text-align: left;
+  border-radius: 12px;
+}
+.feature-link .arrow {
+  margin-left: auto;
+  flex: none;
 }
 .feature .card-heading {
   margin: 0;
@@ -750,21 +755,63 @@ h2 {
   gap: 18px;
   --size: 55px;
 }
-.dev {
-  display: inline-flex;
+.feature .description {
+  margin: 15px 0 0;
+}
+.comparison {
+  align-self: center;
+  background: var(--panel);
+  padding: 17px 20px;
+  border: 1px solid var(--edge);
+  box-shadow: 0 4px 12px #2435810b;
+  border-radius: 15px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.sample-head {
+  display: flex;
   align-items: center;
-  gap: 5px;
-  font-size: 12px;
-  color: #69451c;
-  border-radius: 6px;
-  background: #ffe49d;
-  line-height: 1.8;
-  padding: 1px 7px;
-  letter-spacing: 0;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
   font-weight: 600;
 }
-.feature .description {
-  margin: 18px 0;
+.sample-head [role="group"] {
+  display: flex;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--soft);
+}
+.sample-head button {
+  padding: 4px 10px;
+  border-radius: 7px;
+}
+.sample-head [aria-pressed="true"] {
+  background: var(--panel);
+  color: var(--blue);
+  box-shadow: 0 1px 4px #17214322;
+}
+.sample-row {
+  display: grid;
+  grid-template-columns: 10ch 1fr 3ch;
+  align-items: center;
+  gap: 14px;
+  font: 600 14px/1.35 var(--mono);
+  color: var(--ink);
+  margin-top: 14px;
+}
+.sample-row strong {
+  text-align: right;
+}
+.track, .track span {
+  height: 10px;
+  border-radius: 3px;
+  background: var(--soft);
+}
+.track span {
+  display: block;
+  background: linear-gradient(90deg, #47c9fa, #4262f7);
+  mask-image: repeating-linear-gradient(90deg, #000 0 10px, transparent 10px 13px);
 }
 .more {
   display: inline-flex;
@@ -1252,8 +1299,19 @@ dialog .note {
     padding-inline: 12px;
   }
   .feature {
-    padding: 26px;
+    padding: 20px;
     gap: 16px;
+  }
+  .comparison {
+    padding: 15px;
+    font-size: 12px;
+  }
+  .sample-row {
+    gap: 9px;
+    font-size: 12px;
+  }
+  .sample-head button {
+    padding-inline: 7px;
   }
   .feature-title {
     --size: 50px;
@@ -1446,13 +1504,6 @@ dialog .note {
     font-size: 14px;
     margin: 7px 0 14px;
   }
-  .feature {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-  .feature-copy {
-    max-width: none;
-  }
   .about {
     padding: 42px 0;
     gap: 18px;
@@ -1592,9 +1643,6 @@ dialog .note {
   }
   .card-heading {
     font-size: 19px;
-  }
-  .card-heading .dev {
-    font-size: 11px;
   }
   .detail-name {
     --size: 39px;
@@ -1804,19 +1852,31 @@ dialog .note {
   }
 }
 
-/* The full-width OneLink demo divides two trios. Balance the odd rows on tablets. */
+/* Keep the two interactive apps together between the two rows of smaller cards. */
 @media (min-width: 621px) and (max-width: 960px) {
   #cards :is(.is-silk, .is-markdown) {
     grid-column: 1 / -1;
   }
+  .feature-title {
+    gap: 12px;
+  }
+  .feature-title .card-heading {
+    flex-direction: column;
+    align-items: start;
+    gap: 2px;
+  }
+  .feature .description {
+    text-wrap: balance;
+  }
 }
 @media (min-width: 961px) {
-  #cards:has(.is-markdown[hidden]) {
+  #cards {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
-  #cards:has(.is-markdown[hidden]) .product {
+  #cards .product {
     grid-column: span 2;
   }
+  #cards .feature,
   #cards:has(.is-markdown[hidden]) :is(.is-lanbox, .is-meow) {
     grid-column: span 3;
   }
@@ -1825,5 +1885,6 @@ dialog .note {
   grid-template-columns: minmax(0, 1fr);
 }
 #cards:has(.is-remote[hidden]) .is-markdown {
+  grid-column: 1 / -1;
   max-width: 580px;
 }

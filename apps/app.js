@@ -46,13 +46,32 @@ const products = [
     id: 'onelink',
     name: 'OneLink',
     cn: '唤邻',
+    repo: 'OneLink',
     color: '#dce0ff',
-    spec: 'macOS 13+ · 开发中',
-    intro: '鼠标碰边，点亮隔壁的 Mac。',
+    spec: 'macOS 13+ · Apple 芯片',
+    intro: '鼠标在屏幕边缘停一下，点亮旁边的 Mac。',
     use: '用鼠标唤醒旁边的 Mac 屏幕',
-    keywords: '多屏 息屏 跨屏 通用控制',
-    text: '在两台 Mac 上打开唤邻，核对配对码后就能在局域网内直连。鼠标在约定的屏幕边缘停留片刻，另一台 Mac 的屏幕就会亮起。解锁和键鼠跨屏由 macOS 负责。',
+    keywords: '多屏 息屏 跨屏 碰边 边缘唤醒 通用控制',
+    text: '两台 Mac 都装好唤邻，在同一局域网里核对六位配对码。鼠标在选定的屏幕边缘停留 0.2 秒，就能点亮另一台 Mac。若已锁屏，仍需在那台 Mac 上解锁。键鼠跨屏由 macOS 的「通用控制」完成。',
+    screen: 'onelink-screen.png',
+    caption: '唤邻的设备列表、屏幕方向和停留时间设置，使用示例设备',
     spot: [63, 76, 10, 11, '唤邻'],
+  },
+  {
+    id: 'commitbar',
+    icon: 'commitbar.png',
+    name: 'CommitBar',
+    cn: '提交簿',
+    repo: 'commit-bar',
+    color: '#cdeefb',
+    spec: 'macOS 14+ · Apple 芯片 · 需要 Git',
+    intro: '在 Mac 菜单栏对比多个仓库的 Git 提交趋势。',
+    use: '统计多个仓库的 Git 提交、分支和活跃时段',
+    keywords: 'commit bar commit-bar 提交数 代码 提交墙 热力图 提交记录 版本控制',
+    text: '菜单栏里能看到今天的提交次数。点开面板，把本地和远程仓库放在一起比较。点提交墙上的某一天，就能查到具体记录，再从分支标签看哪些分支包含这次提交。',
+    screen: 'commitbar-screen.png',
+    caption: '提交簿的多仓库对比、30 天趋势和 26 周提交墙，使用示例数据',
+    spot: [4, 32, 22, 28, '提交簿'],
   },
   {
     id: 'meow',
@@ -101,14 +120,12 @@ const products = [
 ];
 const appIcon = (p) =>
   '<span class="app-icon"><img src="assets/' +
-  p.id +
-  (p.chrome || p.id === 'lanbox' ? '.svg' : '.webp') +
+  (p.icon || p.id + (p.chrome || p.id === 'lanbox' ? '.svg' : '.webp')) +
   '" alt=""></span>';
 const heading = (p) =>
   '<span class="card-heading">' +
   p.name +
   (p.cn ? '<small>' + p.cn + '</small>' : '') +
-  (p.repo ? '' : '<span class="dev">开发中</span>') +
   '</span>';
 const platform = (p) =>
   '<span class="platform">' + icon(p.chrome ? 'chrome' : 'mac') + (p.chrome ? 'Chrome 扩展' : 'macOS') + '</span>';
@@ -124,45 +141,59 @@ const demo =
   '</div></div><svg class="pointer" viewBox="0 0 17 22"><path stroke="white" stroke-width="1.5" fill="#161933" d="M1 2v17l4.4-4.1L8 21l3.7-1.7L9 13h6Z"/></svg></div><button class="demo-button" aria-live="polite">' +
   icon('play') +
   '试试边缘唤醒</button></div>';
+// Values match the public example in CommitBar’s comparison screenshot.
+const sampleRepos = [
+  { name: 'mosaic-kit', today: 11, month: 168 },
+  { name: 'atlas-web', today: 24, month: 184 },
+  { name: 'CommitBar', today: 18, month: 310 },
+];
+const comparison = `
+  <div class="comparison">
+    <div class="sample-head">
+      <span>提交次数 · 示例</span>
+      <div role="group" aria-label="示例统计周期">
+        <button data-period="today" aria-pressed="true">今日</button>
+        <button data-period="month" aria-pressed="false">近 30 天</button>
+      </div>
+    </div>
+    <div class="sample-rows" aria-live="polite" aria-atomic="true"></div>
+  </div>`;
+const exhibits = { onelink: demo, commitbar: comparison };
 $('#cards').innerHTML = products
-  .map((p) =>
-    p.repo
-      ? '<button class="product is-' +
-        p.id +
-        '" data-item="' +
-        p.id +
-        '" style="--tone:' +
-        p.color +
-        '" data-platform="' +
-        (p.chrome ? 'chrome' : 'mac') +
-        '" aria-haspopup="dialog">' +
-        appIcon(p) +
-        stamp(p.id) +
-        heading(p) +
-        '<span class="description">' +
-        p.intro +
-        '</span><span class="card-bottom">' +
-        platform(p) +
-        '<span class="arrow">' +
-        icon('out') +
-        '</span></span></button>'
-      : '<article class="feature is-onelink" style="--tone:' +
-        p.color +
-        '" data-platform="mac"><div class="feature-copy"><div class="feature-title">' +
-        appIcon(p) +
-        '<h3>' +
-        heading(p) +
-        '</h3></div><p class="description">' +
-        p.intro +
-        '<br>局域网配对，配合「通用控制」跨屏工作。</p><button class="more" data-item="' +
-        p.id +
-        '">了解唤邻 ' +
-        icon('right') +
-        '</button></div>' +
-        demo +
-        '</article>',
-  )
+  .map((p) => {
+    const attrs = `class="${exhibits[p.id] ? 'feature' : 'product'} is-${p.id}" style="--tone:${p.color}" data-platform="${p.chrome ? 'chrome' : 'mac'}"`;
+    const action = `data-item="${p.id}" aria-haspopup="dialog"`;
+    const arrow = `<span class="arrow">${icon('out')}</span>`;
+    if (exhibits[p.id]) {
+      return `<article ${attrs}>
+        <button class="feature-link" ${action}>
+          <span class="feature-title">${appIcon(p)}${heading(p)}${arrow}</span>
+          <span class="description">${p.intro}</span>
+        </button>
+        ${exhibits[p.id]}
+      </article>`;
+    }
+    return `<button ${attrs} ${action}>
+      ${appIcon(p)}${stamp(p.id)}${heading(p)}
+      <span class="description">${p.intro}</span>
+      <span class="card-bottom">${platform(p)}${arrow}</span>
+    </button>`;
+  })
   .join('');
+
+function showComparison(period) {
+  $$('[data-period]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.period === period)));
+  const max = Math.max(...sampleRepos.map((repo) => repo[period]));
+  $('.sample-rows').innerHTML = sampleRepos.map((repo) => `
+    <div class="sample-row">
+      <span>${repo.name}</span>
+      <span class="track" aria-hidden="true"><span style="width:${100 * repo[period] / max}%"></span></span>
+      <strong>${repo[period]}</strong>
+    </div>`).join('');
+}
+$$('[data-period]').forEach((b) => b.onclick = () => showComparison(b.dataset.period));
+showComparison('today');
+
 $('#spots').innerHTML = products
   .map((p) => {
     const [x, y, w, h, tip] = p.spot;
@@ -185,10 +216,12 @@ $('#spots').innerHTML = products
     );
   })
   .join('');
+const deskPrompt = `点亮桌上的 ${products.length} 款工具`;
+$('.desk-hint span').textContent = deskPrompt;
 $('.desk-hint').onclick = () => {
   const active = $('.desk').classList.toggle('reveal');
   $('.desk-hint').setAttribute('aria-pressed', String(active));
-  $('.desk-hint span').textContent = active ? '收起工具名称' : '点亮桌上的 7 款工具';
+  $('.desk-hint span').textContent = active ? '收起工具名称' : deskPrompt;
 };
 function setFilter(value) {
   $$('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === value)));
@@ -196,6 +229,7 @@ function setFilter(value) {
   $('.count').textContent = String($$('[data-platform]:not([hidden])').length).padStart(2, '0');
 }
 $$('[data-filter]').forEach((b) => (b.onclick = () => setFilter(b.dataset.filter)));
+setFilter('all');
 function armDemo(container) {
   const button = container.querySelector('.demo-button');
   const edge = container.querySelector('.display');
@@ -248,54 +282,58 @@ function openProduct(id) {
     '</div></div></div><p>' +
     p.text +
     '</p>' +
-    (p.repo
-      ? '<button type="button" class="media screenshot" aria-label="放大查看界面" style="--tone:' +
-        p.color +
-        '"><img src="assets/' +
-        (p.screen || p.id + '-screen.webp') +
-        '" alt="' +
-        p.caption +
-        '"><span>' +
-        icon('out') +
-        '</span></button><div class="buttons">' +
-        external(
-          p.store || profiles + p.repo + '/releases/latest',
-          'primary',
-          (p.chrome ? '前往 Chrome 商店' : '下载最新版') + icon('out'),
-        ) +
-        external(profiles + p.repo, 'secondary', icon('github') + '源代码') +
-        '</div>'
-      : '<div class="media" style="--tone:' +
-        p.color +
-        '">' +
-        demo +
-        '</div><p class="note">正在开发中。演示只在页面内播放，不会连接你的设备。</p>');
-  if (!p.repo) armDemo($('#detail-body .demo'));
-  if (p.id === 'silk') setupSilkPreview(p);
+    '<button type="button" class="media screenshot" aria-label="放大查看界面" style="--tone:' +
+    p.color +
+    '"><img src="assets/' +
+    (p.screen || p.id + '-screen.webp') +
+    '" alt="' +
+    p.caption +
+    '"><span>' +
+    icon('out') +
+    '</span></button><div class="buttons">' +
+    external(
+      p.store || profiles + p.repo + '/releases/latest',
+      'primary',
+      (p.chrome ? '前往 Chrome 商店' : '下载最新版') + icon('out'),
+    ) +
+    external(profiles + p.repo, 'secondary', icon('github') + '源代码') +
+    '</div>';
+  if (p.id === 'onelink' || p.id === 'silk') setupPreview(p);
   details.showModal();
   details.scrollTop = 0;
 }
 
-function setupSilkPreview(p) {
+function setupPreview(p) {
   const preview = $('#detail-body .screenshot');
-  const image = preview.querySelector('img');
-  const views = [
-    {
-      label: '报告导出示例',
-      src: 'assets/silk-report.png',
-      alt: '丝阅的报告版式示例，使用示例数据的教学服务周报',
-    },
-    { label: '应用界面', src: image.getAttribute('src'), alt: p.caption },
-  ];
   const switcher = document.createElement('div');
   switcher.className = 'preview-options';
   switcher.setAttribute('role', 'group');
-  switcher.setAttribute('aria-label', '选择丝阅预览内容');
-  function show(view) {
-    image.src = view.src;
-    image.alt = view.alt;
-    preview.setAttribute('aria-label', '放大查看' + view.label);
-    views.forEach((item, i) => switcher.children[i].setAttribute('aria-pressed', String(item === view)));
+  switcher.setAttribute('aria-label', '选择' + p.cn + '预览内容');
+  preview.before(switcher);
+  const views = [];
+  if (p.id === 'onelink') {
+    const stage = document.createElement('div');
+    stage.className = 'media';
+    stage.style.setProperty('--tone', p.color);
+    stage.innerHTML = demo;
+    preview.before(stage);
+    armDemo(stage.querySelector('.demo'));
+    views.push({ label: '唤醒演示', element: stage });
+  } else {
+    const report = preview.cloneNode(true);
+    const image = report.querySelector('img');
+    image.src = 'assets/silk-report.png';
+    image.alt = '丝阅的报告版式示例，使用示例数据的教学服务周报';
+    report.setAttribute('aria-label', '放大查看报告导出示例');
+    preview.before(report);
+    views.push({ label: '报告导出示例', element: report });
+  }
+  views.push({ label: '应用界面', element: preview });
+  function show(current) {
+    views.forEach((view, i) => {
+      view.element.hidden = view !== current;
+      switcher.children[i].setAttribute('aria-pressed', String(view === current));
+    });
   }
   for (const view of views) {
     const button = document.createElement('button');
@@ -304,7 +342,6 @@ function setupSilkPreview(p) {
     button.onclick = () => show(view);
     switcher.append(button);
   }
-  preview.before(switcher);
   show(views[0]);
 }
 

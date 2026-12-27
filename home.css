@@ -152,10 +152,40 @@ h1 em {
 .pick-title .arrow {
   margin-left: auto;
 }
-.pick-title .dev {
-  vertical-align: 3px;
-  font-size: 11px;
-  letter-spacing: 0;
+.latest-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 18px;
+  margin: 30px 0 15px;
+}
+.latest-title svg {
+  width: 24px;
+}
+.latest {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.latest .product {
+  --size: 48px;
+  flex-direction: row;
+  align-items: center;
+  padding-block: 21px;
+}
+.latest h4 {
+  font-size: 19px;
+  margin: 0 0 3px;
+}
+.latest small {
+  font-size: 14px;
+  font-weight: 500;
+  margin-left: 5px;
+  color: var(--cardtext);
+}
+.latest .arrow {
+  flex: none;
+  margin-left: auto;
 }
 .product p {
   font-size: 15px;
@@ -246,7 +276,7 @@ details[open] .fold::after {
   color: var(--blue);
 }
 @media (max-width: 1140px) {
-  .highlights {
+  .highlights, .latest {
     gap: 14px;
   }
   .product {
@@ -272,8 +302,11 @@ details[open] .fold::after {
   .pick-title {
     gap: 11px;
   }
-  .pick-title .arrow {
+  .pick-title .arrow, .latest .arrow {
     display: none;
+  }
+  .latest .product {
+    --size: 40px;
   }
   .pick-title small {
     font-size: 13px;
@@ -297,7 +330,7 @@ details[open] .fold::after {
   .section-top .more {
     font-size: 13px;
   }
-  .highlights {
+  .highlights, .latest {
     grid-template-columns: 1fr;
     gap: 12px;
   }
@@ -314,8 +347,16 @@ details[open] .fold::after {
   .journal {
     padding-block: 30px 36px;
   }
-  .pick-title .dev {
-    vertical-align: 2px;
+  .latest .product {
+    padding: 16px;
+    --size: 39px;
+    gap: 12px;
+  }
+  .latest h4 {
+    font-size: 17px;
+  }
+  .latest small {
+    font-size: 13px;
   }
   summary {
     font-size: 16px;
@@ -346,6 +387,9 @@ details[open] .fold::after {
   }
 }
 @media (max-width: 375px) {
+  .latest .arrow {
+    display: none;
+  }
   .product p {
     font-size: 13.5px;
   }
