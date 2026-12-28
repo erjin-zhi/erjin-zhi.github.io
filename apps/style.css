@@ -1754,6 +1754,13 @@ dialog .note {
   width: 15px;
   height: 15px;
 }
+.detail-name.is-onelink ~ .screenshot span {
+  top: 4px;
+  right: 4px;
+  bottom: auto;
+  width: 24px;
+  height: 24px;
+}
 #zoom {
   padding: 0;
   width: fit-content;

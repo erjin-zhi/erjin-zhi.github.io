@@ -49,12 +49,12 @@ const products = [
     repo: 'OneLink',
     color: '#dce0ff',
     spec: 'macOS 13+ · Apple 芯片',
-    intro: '鼠标在屏幕边缘停一下，点亮旁边的 Mac。',
-    use: '用鼠标唤醒旁边的 Mac 屏幕',
-    keywords: '多屏 息屏 跨屏 碰边 边缘唤醒 通用控制',
-    text: '两台 Mac 都装好唤邻，在同一局域网里核对六位配对码。鼠标在选定的屏幕边缘停留 0.2 秒，就能点亮另一台 Mac。若已锁屏，仍需在那台 Mac 上解锁。键鼠跨屏由 macOS 的「通用控制」完成。',
-    screen: 'onelink-screen.png',
-    caption: '唤邻的设备列表、屏幕方向和停留时间设置，使用示例设备',
+    intro: '碰边唤醒旁边的 Mac，指纹解锁，用完一键锁定。',
+    use: '唤醒、解锁或锁定旁边的 Mac',
+    keywords: '多屏 息屏 跨屏 碰边 边缘唤醒 通用控制 Touch ID 指纹解锁 立即锁定 锁屏 配对',
+    text: '两台 Mac 在同一局域网核对六位码配对。鼠标在屏幕边缘停留 0.2 秒，就能点亮另一台 Mac。单独授权后，还能用本机的 Touch ID 解锁它。要远程锁屏，在另一台 Mac 的设备菜单勾选「允许对方锁定本机」，再点本机猫头鹰菜单里的「立即锁定」。无需重新配对。',
+    screen: 'onelink-screen.png?v=1.1.0',
+    caption: '唤邻收到 Mac mini 的锁屏确认，设备行显示「已锁定」，使用示例设备',
     spot: [63, 76, 10, 11, '唤邻'],
   },
   {
@@ -324,6 +324,14 @@ function setupPreview(p) {
     preview.before(stage);
     armDemo(stage.querySelector('.demo'));
     views.push({ label: '唤醒演示', element: stage });
+    const permission = preview.cloneNode(true);
+    const image = permission.querySelector('img');
+    image.src = 'assets/onelink-authorization.png';
+    image.alt = 'Mac mini 上的唤邻已允许指定的 MacBook Pro 锁定本机，使用示例设备';
+    permission.setAttribute('aria-label', '放大查看锁定授权');
+    preview.before(permission);
+    views.push({ label: '锁定授权', element: permission });
+    preview.setAttribute('aria-label', '放大查看锁定结果');
   } else {
     const report = preview.cloneNode(true);
     const image = report.querySelector('img');
@@ -333,7 +341,7 @@ function setupPreview(p) {
     preview.before(report);
     views.push({ label: '报告导出示例', element: report });
   }
-  views.push({ label: '应用界面', element: preview });
+  views.push({ label: p.id === 'onelink' ? '锁定结果' : '应用界面', element: preview });
   function show(current) {
     views.forEach((view, i) => {
       view.element.hidden = view !== current;
