@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="423" height="88" viewBox="0 0 423 88" role="img" aria-labelledby="title">
-  <title id="title">提交簿 CommitBar · 在菜单栏对比多个仓库的提交趋势</title>
+  <title id="title">提交簿 CommitBar · 在菜单栏对比 GitHub 和 GitLab 的提交趋势</title>
   <style>
     text {font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
     svg {--tint:#dff6ff;--edge:#b4dff7;--accent:#1661b0;--end:#fcfdff;--ink:#171e40;--sub:#3e5072;--pixel:#293864}
@@ -16,7 +16,7 @@
     <rect x=".6" y=".6" width="414.3" height="86.8" rx="14" fill="url(#tint)" stroke="var(--edge)" stroke-width="1.2"/>
     <path d="M1 13L13 1M2 1h11v11" transform="translate(381 20)" stroke="var(--accent)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>
     <text x="80" y="39" font-size="19" font-weight="750" fill="var(--ink)">提交簿<tspan dx="9" font-size="14.5" font-weight="550" fill="var(--accent)">CommitBar</tspan></text>
-    <text x="80" y="63" font-size="14.5" fill="var(--sub)">对比多个仓库的提交趋势</text>
+    <text x="80" y="63" font-size="14.5" fill="var(--sub)">对比 GitHub 和 GitLab 的提交</text>
     <g transform="translate(291 27)" fill="#418ce5">
       <defs>
         <rect id="tile" width="6" height="6" rx="1"/>
